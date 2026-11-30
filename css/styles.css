@@ -48,7 +48,7 @@ body {
     padding: 20px 0;
 }
 .btn {
-    padding: 24px 12px 24px 16px;
+    padding: 20px 32px;
     border-radius: 999px;
     background-color: var(--neutral-0);
     border: 1px solid var(--neutral-900);
@@ -193,4 +193,30 @@ body {
     padding: 15px;
     border: none;
     text-align: center;
+}
+.cta {
+    background-color: var(--neutral-900);
+    border-radius: 10px;
+    text-align: center;
+    padding:2.5rem 1rem ;
+    margin-top: 2.5rem;
+}
+.cta__title {
+    color: var(--neutral-200);
+    font-size: var(--fs-800);
+    line-height: var(--lh-tight);
+    text-align: center;
+}
+.cta__content {
+    color: var(--neutral-200);
+    font-size: var(--fs-600);
+    line-height: var(--lh-loose);
+    text-align: center;
+}
+.footer {
+    margin-top: 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 0;
 }
