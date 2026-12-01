@@ -78,70 +78,94 @@ body {
     text-align: center;
     text-wrap: balance;
 }
+
 .services {
-    margin-top: 40px;
+  margin-top: 2.5rem;              
 }
+.services__grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.25rem;                    
+  grid-template-areas:
+    "graphic       graphic"
+    "ui-ux         apps"
+    "illustrations illustrations"
+    "photography   photography"
+    "motion        motion";
+}
+
+
+/* ---- Placement des cartes ---- */
+
+.services__item--graphic       { grid-area: graphic; }
+.services__item--ui-ux         { grid-area: ui-ux; }
+.services__item--apps          { grid-area: apps; }
+.services__item--illustrations { grid-area: illustrations; }
+.services__item--photography   { grid-area: photography; }
+.services__item--motion        { grid-area: motion; }
+
+/* ============================
+   COMPOSANT CARD
+   ============================ */
+
 .card {
-    display: flex;
-    align-items: flex-end;
-    border-radius: 8px;
-    height: 364px;
-    min-width: 159px;
-    background-repeat: no-repeat;
-    background-position: top 1.25rem right 1.25rem;
+  display: flex;
+  align-items: flex-end;
+  min-height: 11.375rem;          
+  padding: 1.25rem;                
+  border-radius: 8px;
+  background-repeat: no-repeat;
+  background-position: top 1.25rem right 1.25rem;
 }
-.card--graphic {
-    background-image: url("/assets/pattern-graphic-design.svg");
-    background-color:var(--galactic-blue-500);
-    
+.services__item--graphic {
+  min-height: 22.75rem;            /* 364px — celle-ci uniquement */
 }
 .card__title {
-    padding-top: 90px;
-    padding-left: 20px;
-    color:var(--neutral-0);
-    font-size:var(--fs-600);
+  margin: 0;
+  color: var(--neutral-0);
+  font-size: var(--fs-600);
 }
-.card--ui-ux-apps{
-    display: flex;
-    justify-content: space-between;
-    margin-top:1.25rem;
-    
+.card--graphic {
+  background-color: var(--galactic-blue-500);
+  background-image: url("/assets/pattern-graphic-design.svg");
 }
 .card--ui-ux {
-    background-image: url("/assets/pattern-ui-ux.svg");
-    background-color:var(--summer-yellow-500);
-    height: 182px;
- 
+  background-color: var(--summer-yellow-500);
+  background-image: url("/assets/pattern-ui-ux.svg");
 }
 .card--apps {
-    background-image: url("/assets/pattern-apps.svg");
-    background-color:var(--pink-500);
-    height: 182px;
-    
+  background-color: var(--pink-500);
+  background-image: url("/assets/pattern-apps.svg");
 }
 .card--illustrations {
-    margin-top:1.25rem;
-    background-image: url("/assets/pattern-illustrations.svg");
-    background-color:var(--Light-Red-500);
-    height: 182px;
+  background-color: var(--Light-Red-500);
+  background-image: url("/assets/pattern-illustrations.svg");
 }
 .card--photography {
-    margin-top:1.25rem;
-    background-image: url("/assets/pattern-photography.svg");
-    background-color:var(--cyan-500);
-    height: 182px;
-  
+  background-color: var(--cyan-500);
+  background-image: url("/assets/pattern-photography.svg");
 }
 .card--motion-graphics {
-    margin-top:1.25rem;
-    background-image: url("/assets/pattern-motion-graphics.svg");
-    background-color:var(--dark-purple-500);
-    height: 182px;
+  background-color: var(--dark-purple-500);
+  background-image: url("/assets/pattern-motion-graphics.svg");
 }
-.about {
+.about-wrapper {
     text-align: center;
 }
+.about__title {
+    font-size: var(--fs-800);
+    line-height: var(--lh-tight);
+    text-align: center;
+    text-wrap: balance;
+}
+.about__text {
+    color: var(--neutral-400);
+    font-size: var(--fs-600);
+    text-align: center;
+    text-wrap: balance;
+}
 .about__photo {
+    max-width: 18.75rem;
     margin-top: 4rem;
     width: 100%;
 }
@@ -220,3 +244,69 @@ body {
     justify-content: space-between;
     padding: 20px 0;
 }
+
+/* Version Tablette */
+
+@media (min-width: 768px) {
+.services__grid {
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-areas:
+      "graphic     graphic     ui-ux         apps"
+      "graphic     graphic     illustrations illustrations"
+      "photography photography motion        motion";
+    }
+}
+
+@media (min-width: 1440px) {
+    .container {
+        max-width: 1110px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+    .services__grid {
+        grid-template-columns: repeat(6, 1fr);
+        grid-template-areas:
+        "graphic     graphic     ui-ux         apps   photography    photography "
+        "graphic     graphic     illustrations  motion "
+        "photography photography motion        motion";
+        }
+    .about-wrapper {
+        margin-bottom:7.5rem;
+        margin-top:7.5rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: left;
+        gap: 6.25rem;
+    }
+    .about__title {
+        font-size: var(--fs-800);
+        line-height: var(--lh-tight);
+        text-align: center;
+        text-wrap: balance;
+        text-align: left;
+}
+    .about__text {
+        color: var(--neutral-400);
+        font-size: var(--fs-600);
+        text-align: center;
+        text-wrap: balance;
+        text-align: left;
+}
+    
+    .about__photo {
+        max-width: 55.80rem;
+        margin-top: 4rem;
+        width: 100%;
+    }
+    .about__content-wrapper {
+        flex-direction: column;
+        justify-content: center;
+        align-items: flex-start;
+        text-align: left;
+    }
+    
+   
+
+}
+
