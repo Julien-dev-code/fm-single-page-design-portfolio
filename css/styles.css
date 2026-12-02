@@ -75,6 +75,7 @@ body {
 .hero__text {
     color: var(--neutral-400);
     font-size: var(--fs-600);
+    margin-inline: auto;
     text-align: center;
     text-wrap: balance;
 }
@@ -219,11 +220,13 @@ body {
     text-align: center;
 }
 .cta {
+   margin-top: 4rem;
+}
+.cta__card {
     background-color: var(--neutral-900);
     border-radius: 10px;
     text-align: center;
-    padding:2.5rem 1rem ;
-    margin-top: 2.5rem;
+    padding:2.5rem 1rem;
 }
 .cta__title {
     color: var(--neutral-200);
@@ -231,7 +234,7 @@ body {
     line-height: var(--lh-tight);
     text-align: center;
 }
-.cta__content {
+.cta__text {
     color: var(--neutral-200);
     font-size: var(--fs-600);
     line-height: var(--lh-loose);
@@ -248,12 +251,34 @@ body {
 /* Version Tablette */
 
 @media (min-width: 768px) {
+.hero__title {
+    font-size: var(--fs-900);
+    line-height: var(--lh-tight);
+    max-width: 18ch;
+    margin-inline: auto;
+    }
 .services__grid {
     grid-template-columns: repeat(4, 1fr);
     grid-template-areas:
       "graphic     graphic     ui-ux         apps"
       "graphic     graphic     illustrations illustrations"
       "photography photography motion        motion";
+    }
+.carousel__track {
+    display: flex;
+    gap: 5.70rem;
+    overflow-x: auto;
+    margin: -1.25rem;
+    scroll-snap-type: x proximity;
+}
+.carousel__slide {
+    min-width: 480px;
+    scroll-snap-align: center;
+}
+.carousel__image {
+    border-radius: 5px;
+    width: 540px;
+    height: 360px;
     }
 }
 
@@ -263,12 +288,19 @@ body {
         margin-left: auto;
         margin-right: auto;
     }
+    .hero__title {
+        max-width: none;      /* retour à la valeur initiale */
+    }
+    .hero__text {
+        max-width: 52ch;
+        text-align: center;
+    }
     .services__grid {
         grid-template-columns: repeat(6, 1fr);
         grid-template-areas:
         "graphic     graphic     ui-ux         apps   photography    photography "
-        "graphic     graphic     illustrations  motion "
-        "photography photography motion        motion";
+        "graphic     graphic     illustrations illustrations  motion         motion "
+        
         }
     .about-wrapper {
         margin-bottom:7.5rem;
@@ -282,14 +314,12 @@ body {
     .about__title {
         font-size: var(--fs-800);
         line-height: var(--lh-tight);
-        text-align: center;
         text-wrap: balance;
         text-align: left;
 }
     .about__text {
         color: var(--neutral-400);
         font-size: var(--fs-600);
-        text-align: center;
         text-wrap: balance;
         text-align: left;
 }
@@ -305,8 +335,24 @@ body {
         align-items: flex-start;
         text-align: left;
     }
-    
-   
-
+    .cta {
+        margin-top: 7.5rem;
+    }
+    .cta__title,
+    .cta__text {
+        text-align: left;
+    }
+    .cta__card {
+        display: flex;
+        padding: 64px 80px;
+        align-items: center;
+        justify-content: center;
+        text-align: left;
+        gap: 80px;
+    }
+    .cta__button {
+        flex-shrink: 0;
+        white-space: nowrap;
+    }
 }
 
