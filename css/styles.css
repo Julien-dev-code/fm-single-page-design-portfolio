@@ -183,7 +183,6 @@ body {
 }
 .carousel {
     margin-top: 4rem;
-   
 }
 .carousel__title {
     font-size: var(--fs-800);
@@ -196,6 +195,7 @@ body {
     overflow-x: auto;
     margin: -1.25rem;
     scroll-snap-type: x proximity;
+    scrollbar-width: none;
 }
 .carousel__slide {
     min-width: 280px;
@@ -212,9 +212,12 @@ body {
     margin-top: 4rem;
     gap: 1rem;
 }
+.carousel__control:hover {
+    background-color: var(--galactic-blue-500);
+}
 .carousel__control {
     background-color: var(--neutral-900);
-    border-radius: 32px;
+    border-radius: 50px;
     padding: 15px;
     border: none;
     text-align: center;
@@ -282,6 +285,8 @@ body {
     }
 }
 
+/* Version Desktop */
+
 @media (min-width: 1440px) {
     .container {
         max-width: 1110px;
@@ -301,7 +306,7 @@ body {
         "graphic     graphic     ui-ux         apps   photography    photography "
         "graphic     graphic     illustrations illustrations  motion         motion "
         
-        }
+    }
     .about-wrapper {
         margin-bottom:7.5rem;
         margin-top:7.5rem;
@@ -316,14 +321,13 @@ body {
         line-height: var(--lh-tight);
         text-wrap: balance;
         text-align: left;
-}
+    }
     .about__text {
         color: var(--neutral-400);
         font-size: var(--fs-600);
         text-wrap: balance;
         text-align: left;
-}
-    
+    }
     .about__photo {
         max-width: 55.80rem;
         margin-top: 4rem;
